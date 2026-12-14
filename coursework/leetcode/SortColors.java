@@ -3,7 +3,7 @@ import java.util.Arrays;
 // Q: 1
 class SortColors {
 
-    public static void sortColors(int[] nums) {
+    /*public static void sortColors(int[] nums) {
         // Bubble Sort
         int n = nums.length;
 
@@ -20,6 +20,36 @@ class SortColors {
             }
 
         }
+
+    }*/
+
+
+    // Optimized way
+    public static void sortColors(int[] nums) {
+
+        int[] count = new int[3];
+
+        /*for (int i = 0; i < nums.length; i++) {
+            count[nums[i]] = ++count[nums[i]];
+        }*/
+
+        for(int c : nums) {
+            count[c]++;
+        }
+
+//        System.out.println(Arrays.toString(count));
+
+        int k = 0;
+        for (int i = 0; i < count.length; i++) {
+
+            for (int j = 0; j < count[i]; j++) {
+                nums[k] = i;
+                k++;
+            }
+
+        }
+
+//        System.out.println(Arrays.toString(nums));
 
     }
 
